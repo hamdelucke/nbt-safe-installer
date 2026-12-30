@@ -1,0 +1,553 @@
+{
+  "unit": "HU_NBT",
+  "idrive": 4,
+  "firmware": "NBT_L15184A",
+  "os": "QNX",
+  "release": "6.5.0",
+  "arch": "x86pc",
+  "addons": [],
+  "links": [],
+  "components": {
+    "hmi_rw": true,
+    "NmeCmdLine": true,
+    "cinemo_classes.xml": true,
+    "libsys_dsi_colibry.so.3": true,
+    "DisplayManager:0": true,
+    "HmiMain3D": true,
+    "REMOTE_HMI": true,
+    "TERMINAL_UI": false
+  },
+  "free_bytes": 134217728,
+  "installation": "absent",
+  "apple_carplay": {
+    "origin": "synthetic",
+    "phone": "iPhone (synthetic)",
+    "transport": "USB",
+    "package_sha256": "39930cc61608b120c5967b394827887e1929fde4cd4f87cc621fdc9e3943ccbf",
+    "ios_version": "26.0",
+    "inhibitors": {
+      "carplay.off": false,
+      "decoder.off": false,
+      "disabled": false,
+      "boot_guard_blocked": false,
+      "unproven": false,
+      "plugin_swap_pending": false
+    },
+    "checks": {
+      "usb_data": true,
+      "siri": true,
+      "calls_in": true,
+      "calls_out": true,
+      "microphone": true,
+      "music": true,
+      "navigation_audio": true,
+      "idrive_return": true,
+      "oem_audio": true,
+      "steering_wheel": true,
+      "parking_priority": true,
+      "parking_return": true,
+      "sleep_wake": true
+    },
+    "sessions": [
+      {
+        "cycle": 1,
+        "minutes": 60,
+        "parking_cycles": 3,
+        "usb_drops": 0,
+        "restarts": 0,
+        "frozen_frames": 0,
+        "audio_losses": 0
+      },
+      {
+        "cycle": 2,
+        "minutes": 10,
+        "parking_cycles": 1,
+        "usb_drops": 0,
+        "restarts": 0,
+        "frozen_frames": 0,
+        "audio_losses": 0
+      },
+      {
+        "cycle": 3,
+        "minutes": 10,
+        "parking_cycles": 1,
+        "usb_drops": 0,
+        "restarts": 0,
+        "frozen_frames": 0,
+        "audio_losses": 0
+      }
+    ],
+    "pdc": {
+      "profile": {
+        "front": true,
+        "rear": true,
+        "rear_camera": false
+      },
+      "observations": {
+        "bmw_baseline": {
+          "front": {
+            "display": true,
+            "audible": true,
+            "distance_response": true
+          },
+          "rear": {
+            "display": true,
+            "audible": true,
+            "distance_response": true
+          }
+        },
+        "carplay_music": {
+          "front": {
+            "display": true,
+            "audible": true,
+            "distance_response": true
+          },
+          "rear": {
+            "display": true,
+            "audible": true,
+            "distance_response": true
+          }
+        },
+        "carplay_call": {
+          "front": {
+            "display": true,
+            "audible": true,
+            "distance_response": true
+          },
+          "rear": {
+            "display": true,
+            "audible": true,
+            "distance_response": true
+          }
+        },
+        "carplay_navigation": {
+          "front": {
+            "display": true,
+            "audible": true,
+            "distance_response": true
+          },
+          "rear": {
+            "display": true,
+            "audible": true,
+            "distance_response": true
+          }
+        }
+      },
+      "front_without_reverse": true,
+      "reverse_to_forward": true,
+      "no_early_overlay": true,
+      "no_pdc_faults": true
+    },
+    "sequence": [
+      {
+        "cycle": 1,
+        "usb_before": 1,
+        "usb_after": 2,
+        "events": [
+          [
+            0,
+            "boot_confirmed",
+            "bmw",
+            "bmw",
+            false,
+            1
+          ],
+          [
+            5000,
+            "sleep",
+            "off",
+            "off",
+            false,
+            0
+          ],
+          [
+            10000,
+            "wake",
+            "bmw",
+            "bmw",
+            false,
+            2
+          ],
+          [
+            15000,
+            "usb_data",
+            "carplay",
+            "music",
+            false,
+            2
+          ],
+          [
+            20000,
+            "call",
+            "carplay",
+            "call",
+            false,
+            2
+          ],
+          [
+            25000,
+            "hangup",
+            "carplay",
+            "music",
+            false,
+            2
+          ],
+          [
+            "context",
+            "music"
+          ],
+          [
+            35000,
+            "front_button",
+            "pdc",
+            "front",
+            true,
+            2
+          ],
+          [
+            40000,
+            "reverse",
+            "pdc",
+            "rear",
+            true,
+            2
+          ],
+          [
+            45000,
+            "forward",
+            "pdc",
+            "front",
+            true,
+            2
+          ],
+          [
+            50000,
+            "pdc_off",
+            "bmw",
+            "music",
+            false,
+            2
+          ],
+          [
+            55000,
+            "return",
+            "carplay",
+            "music",
+            false,
+            2
+          ],
+          [
+            "context",
+            "music"
+          ],
+          [
+            65000,
+            "front_button",
+            "pdc",
+            "front",
+            true,
+            2
+          ],
+          [
+            70000,
+            "reverse",
+            "pdc",
+            "rear",
+            true,
+            2
+          ],
+          [
+            75000,
+            "forward",
+            "pdc",
+            "front",
+            true,
+            2
+          ],
+          [
+            80000,
+            "pdc_off",
+            "bmw",
+            "music",
+            false,
+            2
+          ],
+          [
+            85000,
+            "return",
+            "carplay",
+            "music",
+            false,
+            2
+          ],
+          [
+            "context",
+            "music"
+          ],
+          [
+            95000,
+            "front_button",
+            "pdc",
+            "front",
+            true,
+            2
+          ],
+          [
+            100000,
+            "reverse",
+            "pdc",
+            "rear",
+            true,
+            2
+          ],
+          [
+            105000,
+            "forward",
+            "pdc",
+            "front",
+            true,
+            2
+          ],
+          [
+            110000,
+            "pdc_off",
+            "bmw",
+            "music",
+            false,
+            2
+          ],
+          [
+            115000,
+            "return",
+            "carplay",
+            "music",
+            false,
+            2
+          ],
+          [
+            120000,
+            "menu",
+            "bmw",
+            "bmw",
+            false,
+            2
+          ]
+        ]
+      },
+      {
+        "cycle": 2,
+        "usb_before": 3,
+        "usb_after": 4,
+        "events": [
+          [
+            0,
+            "boot_confirmed",
+            "bmw",
+            "bmw",
+            false,
+            3
+          ],
+          [
+            5000,
+            "sleep",
+            "off",
+            "off",
+            false,
+            0
+          ],
+          [
+            10000,
+            "wake",
+            "bmw",
+            "bmw",
+            false,
+            4
+          ],
+          [
+            15000,
+            "usb_data",
+            "carplay",
+            "music",
+            false,
+            4
+          ],
+          [
+            20000,
+            "call",
+            "carplay",
+            "call",
+            false,
+            4
+          ],
+          [
+            25000,
+            "hangup",
+            "carplay",
+            "music",
+            false,
+            4
+          ],
+          [
+            "context",
+            "call"
+          ],
+          [
+            35000,
+            "front_button",
+            "pdc",
+            "front",
+            true,
+            4
+          ],
+          [
+            40000,
+            "reverse",
+            "pdc",
+            "rear",
+            true,
+            4
+          ],
+          [
+            45000,
+            "forward",
+            "pdc",
+            "front",
+            true,
+            4
+          ],
+          [
+            50000,
+            "pdc_off",
+            "bmw",
+            "call",
+            false,
+            4
+          ],
+          [
+            55000,
+            "return",
+            "carplay",
+            "call",
+            false,
+            4
+          ],
+          [
+            60000,
+            "menu",
+            "bmw",
+            "bmw",
+            false,
+            4
+          ]
+        ]
+      },
+      {
+        "cycle": 3,
+        "usb_before": 5,
+        "usb_after": 6,
+        "events": [
+          [
+            0,
+            "boot_confirmed",
+            "bmw",
+            "bmw",
+            false,
+            5
+          ],
+          [
+            5000,
+            "sleep",
+            "off",
+            "off",
+            false,
+            0
+          ],
+          [
+            10000,
+            "wake",
+            "bmw",
+            "bmw",
+            false,
+            6
+          ],
+          [
+            15000,
+            "usb_data",
+            "carplay",
+            "music",
+            false,
+            6
+          ],
+          [
+            20000,
+            "call",
+            "carplay",
+            "call",
+            false,
+            6
+          ],
+          [
+            25000,
+            "hangup",
+            "carplay",
+            "music",
+            false,
+            6
+          ],
+          [
+            "context",
+            "navigation"
+          ],
+          [
+            35000,
+            "front_button",
+            "pdc",
+            "front",
+            true,
+            6
+          ],
+          [
+            40000,
+            "reverse",
+            "pdc",
+            "rear",
+            true,
+            6
+          ],
+          [
+            45000,
+            "forward",
+            "pdc",
+            "front",
+            true,
+            6
+          ],
+          [
+            50000,
+            "pdc_off",
+            "bmw",
+            "navigation",
+            false,
+            6
+          ],
+          [
+            55000,
+            "return",
+            "carplay",
+            "navigation",
+            false,
+            6
+          ],
+          [
+            60000,
+            "menu",
+            "bmw",
+            "bmw",
+            false,
+            6
+          ]
+        ]
+      }
+    ]
+  }
+}

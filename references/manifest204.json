@@ -1,0 +1,328 @@
+{
+  "version": "2026.12.29.204-ba7d80a2+CLEAN",
+  "layout": "slots",
+  "files": [
+    {
+      "source": "slot/native_service",
+      "target": "{slot}/native_service",
+      "mode": "700",
+      "size": 67416,
+      "sha256": "18ffbc34ce8f7628b3d144d3a40eca338f6599e61b5163ede5b373f1478052ce"
+    },
+    {
+      "source": "slot/oneplus_native",
+      "target": "{slot}/oneplus_native",
+      "mode": "700",
+      "size": 1185457,
+      "sha256": "c8006a2cb407a01db81553cfcfaec6cfabf821338057c6ea40fd479e070a0549"
+    },
+    {
+      "source": "slot/nbt_knob",
+      "target": "{slot}/nbt_knob",
+      "mode": "700",
+      "size": 231461,
+      "sha256": "aed2717b21adf78ba607f9873f79cd2e939c9ca06633ac13b31c93ecb5395dfa"
+    },
+    {
+      "source": "slot/nbt_hwvideo",
+      "target": "{slot}/nbt_hwvideo",
+      "mode": "700",
+      "size": 53579,
+      "sha256": "63101e85a573d2e5c36ff7ac574b2a6be5d3a11836abcdc2f05ebf8f812f0700"
+    },
+    {
+      "source": "slot/decode_runner",
+      "target": "{slot}/decode_runner",
+      "mode": "700",
+      "size": 12515,
+      "sha256": "7880ed5c804495295b9844a36fd14d38ae4ca310ee07ddd1bf221d5ea3dfe66d"
+    },
+    {
+      "source": "slot/nbt_cluster",
+      "target": "{slot}/nbt_cluster",
+      "mode": "700",
+      "size": 620315,
+      "sha256": "d8f2e8461fae0b62a12364b4187511c4c34a4df93a689010b6d29afd93c168f1"
+    },
+    {
+      "source": "slot/nbt_remote",
+      "target": "{slot}/nbt_remote",
+      "mode": "700",
+      "size": 2708688,
+      "sha256": "a3192925a23f56bdb90bba0786869b4c37a8ff6e939150a867a1e5c18b734e8d"
+    },
+    {
+      "source": "slot/accessory_window",
+      "target": "{slot}/accessory_window",
+      "mode": "700",
+      "size": 13133,
+      "sha256": "922c553fa0a3e47f45e3fa83f1eaa29fa98eec5327c4c0c86475f0aaae6cd77a"
+    },
+    {
+      "source": "slot/fifo_http",
+      "target": "{slot}/fifo_http",
+      "mode": "700",
+      "size": 8715,
+      "sha256": "4ca805d5242dfeff7150e6eb8d8a1e3224a9cdcb8b24cf07f8d97eaf2eb8ac95"
+    },
+    {
+      "source": "slot/cert.pem",
+      "target": "{slot}/cert.pem",
+      "mode": "600",
+      "size": 1188,
+      "sha256": "9c5a28e2c9bf29572f398f717c1f9731b515886de26b448b5ebf3fb063d21f2d"
+    },
+    {
+      "source": "slot/key.pem",
+      "target": "{slot}/key.pem",
+      "mode": "600",
+      "size": 1704,
+      "sha256": "6c3c85ee783f9ca1a0c792147927e1f211d04c9916324d21b5bf9919ca8ab681"
+    },
+    {
+      "source": "slot/ca.pem",
+      "target": "{slot}/ca.pem",
+      "mode": "600",
+      "size": 1285,
+      "sha256": "69550db8421dcd8c71d100fa4deabf8cc9effc0633f2b51e0101e8593a4a0cb5"
+    },
+    {
+      "source": "slot/boot.sh",
+      "target": "{slot}/boot.sh",
+      "mode": "700",
+      "size": 17638,
+      "sha256": "b15841e5ae5eae6929764241ef3dd6e6c68d5cdf19d8f90281e2df3e7eb02cb9"
+    },
+    {
+      "source": "slot/restart.sh",
+      "target": "{slot}/restart.sh",
+      "mode": "700",
+      "size": 2253,
+      "sha256": "2ace39a0314b65aa0e9760a7b7449aa9296d88619ad0800954fad7cb14280f7f"
+    },
+    {
+      "source": "slot/web-server.sh",
+      "target": "{slot}/web-server.sh",
+      "mode": "700",
+      "size": 2840,
+      "sha256": "c40c54518ea5fd8ddf1479857d2a54b50183cf643b2e62bdc3f02e523d0f0419"
+    },
+    {
+      "source": "slot/gpu-watch.sh",
+      "target": "{slot}/gpu-watch.sh",
+      "mode": "700",
+      "size": 2436,
+      "sha256": "e3cf4715733ec095f103ed6cbcb5a7ded3e75553d60aa569a8a6301f56548930"
+    },
+    {
+      "source": "slot/a2i-shim.sh",
+      "target": "{slot}/a2i-shim.sh",
+      "mode": "700",
+      "size": 1423,
+      "sha256": "729d386c3e41ede5b555846c206ea49541690b2e207678940d6360c4231acf66"
+    },
+    {
+      "source": "slot/libNbtAndroidAutoMain.so",
+      "target": "{slot}/libNbtAndroidAutoMain.so",
+      "mode": "755",
+      "size": 289852,
+      "sha256": "b9417291efaf2ecc803249f438f9e51edfef854efb22efdc524918b9e4f60a95"
+    },
+    {
+      "source": "slot/NbtAndroidAuto.xml",
+      "target": "{slot}/NbtAndroidAuto.xml",
+      "mode": "644",
+      "size": 39899,
+      "sha256": "70063b21379b2ba11682964f510b711416d429937a49664d1d2d88de3844615f"
+    },
+    {
+      "source": "slot/NbtAndroidAuto_ALL_Texts.zip",
+      "target": "{slot}/NbtAndroidAuto_ALL_Texts.zip",
+      "mode": "644",
+      "size": 15224,
+      "sha256": "3ac0e9f563766864717dbc626c5bc336ea064579de45d129bd16dcc1f057708e"
+    },
+    {
+      "source": "slot/NbtAndroidAuto_ALL_Images.zip",
+      "target": "{slot}/NbtAndroidAuto_ALL_Images.zip",
+      "mode": "644",
+      "size": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "source": "plugin/libNbtAndroidAuto.so",
+      "target": "/var/opt/hmi/data/rw/Plugins/NbtAndroidAuto/libNbtAndroidAuto.so",
+      "mode": "755",
+      "size": 13261,
+      "sha256": "f2a08750a0e0b20957b37bee4cd4f7ce964a79b4e429e2159677408c688e6c5d"
+    },
+    {
+      "source": "plugin/NbtAndroidAuto.manifest",
+      "target": "/var/opt/hmi/data/rw/Plugins/NbtAndroidAuto/NbtAndroidAuto.manifest",
+      "mode": "644",
+      "size": 1050,
+      "sha256": "4eab5daa07475d31769e75d4645022225362921dccebf225205a5fc6934a5fb9"
+    },
+    {
+      "source": "slot/nbt_reset",
+      "target": "{slot}/nbt_reset",
+      "mode": "700",
+      "size": 10051,
+      "sha256": "b3d3e6cc36f6ec2593fe08b8270affbb7bc96055d5fe88b65368fbd3605a524a"
+    },
+    {
+      "source": "slot/nbt_hmi_peek",
+      "target": "{slot}/nbt_hmi_peek",
+      "mode": "700",
+      "size": 11648,
+      "sha256": "4671cc60e212da3b618647cc71d8486788eda8f67a1a8dda9fb511ee942f1b99"
+    },
+    {
+      "source": "slot/nbt_decoder",
+      "target": "{slot}/nbt_decoder",
+      "mode": "700",
+      "size": 2984786,
+      "sha256": "c76d296187367b9c6dcc658b2f42c01571dbff626c6b4dbd3243ddb1ad0482df"
+    },
+    {
+      "source": "slot/nbt_notice.font",
+      "target": "{slot}/nbt_notice.font",
+      "mode": "644",
+      "size": 77456,
+      "sha256": "d1b02d9635331d9baaac2a7d7a52ec905c8ee74a6cb677b03f0c5a0467040341"
+    },
+    {
+      "source": "slot/nbt_carplay",
+      "target": "{slot}/nbt_carplay",
+      "mode": "700",
+      "size": 5273838,
+      "sha256": "0fafb640c61e2e00f2bfd8c533a4c2ed8696c38378deb4ebb7b51d916e914956"
+    },
+    {
+      "source": "slot/nbt_keygen",
+      "target": "{slot}/nbt_keygen",
+      "mode": "700",
+      "size": 469937,
+      "sha256": "e4e2ca58a4150eadc1d1a7cf7cf1edd78e0657692e850c646e5d8e3121d4779b"
+    },
+    {
+      "source": "slot/dropbear",
+      "target": "{slot}/dropbear",
+      "mode": "700",
+      "size": 346409,
+      "sha256": "30b2586811014015e1ae1d8019fd839481afe2244d5f8609b0d1a6c3f259b92f"
+    },
+    {
+      "source": "slot/sftp-server",
+      "target": "{slot}/sftp-server",
+      "mode": "700",
+      "size": 157285,
+      "sha256": "5b27b7f5039be603f17dcad6933f4d90392d3f7b895cd70547bef4d22ae5c72c"
+    },
+    {
+      "source": "slot/dropbear.LICENSE",
+      "target": "{slot}/dropbear.LICENSE",
+      "mode": "644",
+      "size": 4580,
+      "sha256": "a99ce657d790b761c132ee7e0de18edb437ae6361e536d991c6a12f36e770445"
+    },
+    {
+      "source": "slot/sftp-server.LICENCE",
+      "target": "{slot}/sftp-server.LICENCE",
+      "mode": "644",
+      "size": 21140,
+      "sha256": "5bb5b160726ef5756e4f32fe95b35249c294962419650f48d05134b486d27ccb"
+    },
+    {
+      "source": "rt/carplay.oem-icon.png",
+      "target": "/var/opt/hmi/data/rw/NbtAndroidAutoRT/carplay.oem-icon.png",
+      "mode": "644",
+      "size": 16178,
+      "sha256": "114c33895c88bfe7743d59d00a05c1abbf29a88b8e6c17ae1f303d7b2e3e04bc"
+    },
+    {
+      "source": "slot/nbt_wifi",
+      "target": "{slot}/nbt_wifi",
+      "mode": "700",
+      "size": 920460,
+      "sha256": "a7a88226c8b1d1dd47453c44768c5b5bb1ac56934e48f0cfb0a4e8dd4b5190b5"
+    },
+    {
+      "source": "slot/nbt_iapgate",
+      "target": "{slot}/nbt_iapgate",
+      "mode": "700",
+      "size": 9950,
+      "sha256": "9636dd94e76b2daef25062c4d07060455d3d6b267b674e91f5fe59094cc4f059"
+    },
+    {
+      "source": "slot/nbt_btlink",
+      "target": "{slot}/nbt_btlink",
+      "mode": "700",
+      "size": 33578,
+      "sha256": "9a05f842081bbc90c1b29cc653e705b5186590412725c954b10925a70553bd4c"
+    },
+    {
+      "source": "rt/wifi.conf.default",
+      "target": "/var/opt/hmi/data/rw/NbtAndroidAutoRT/wifi.conf.default",
+      "mode": "644",
+      "size": 984,
+      "sha256": "3418e51253ebf058e9c05933f6adf615c14f1fecc37b81b83304fbb9d34db3b5"
+    },
+    {
+      "source": "rt/wifi-firmware/rtl8821aufw.bin",
+      "target": "/var/opt/hmi/data/rw/NbtAndroidAutoRT/wifi-firmware/rtl8821aufw.bin",
+      "mode": "644",
+      "size": 27804,
+      "sha256": "3655d83ca6c56ed934f86402c9e3452e4b329ec970b1b07be8c52281a4f55df3"
+    },
+    {
+      "source": "rt/wifi-firmware/rtl8821aufw.bin.licence.txt",
+      "target": "/var/opt/hmi/data/rw/NbtAndroidAutoRT/wifi-firmware/rtl8821aufw.bin.licence.txt",
+      "mode": "644",
+      "size": 2120,
+      "sha256": "05aaa95b79e64dd245d41147bca02bc01db43e5350fdb9b9708ca4dbd041a283"
+    },
+    {
+      "source": "rt/wifi-firmware/rtw8822b_fw.bin",
+      "target": "/var/opt/hmi/data/rw/NbtAndroidAutoRT/wifi-firmware/rtw8822b_fw.bin",
+      "mode": "644",
+      "size": 161240,
+      "sha256": "a72da690597bfa99d8eb6fc2ab090d18d8ad92ac2befd35db1c9e3662d8d8418"
+    },
+    {
+      "source": "rt/wifi-firmware/rtw8822b_fw.bin.licence.txt",
+      "target": "/var/opt/hmi/data/rw/NbtAndroidAutoRT/wifi-firmware/rtw8822b_fw.bin.licence.txt",
+      "mode": "644",
+      "size": 2115,
+      "sha256": "a61351665b4f264f6c631364f85b907d8f8f41f8b369533ef4021765f9f3b62e"
+    },
+    {
+      "source": "slot/libnbt_a2i_shim.so",
+      "target": "{slot}/libnbt_a2i_shim.so",
+      "mode": "755",
+      "size": 25047,
+      "sha256": "7a70e808b81b901b6bfd92bf899d538d98fb9247f7c2fad5e5dc1450520c37c7"
+    },
+    {
+      "source": "slot/libnbt_aa_hook.so",
+      "target": "{slot}/libnbt_aa_hook.so",
+      "mode": "755",
+      "size": 22441,
+      "sha256": "0d61d436f280efcda53aa9854a8b0f034ab13e29ab3d691655d8e5ab93d29859"
+    },
+    {
+      "source": "srm/libnbt_aa_guard.so",
+      "target": "/var/opt/sys/libnbt_aa_guard.so",
+      "mode": "755",
+      "size": 13913,
+      "sha256": "2cf5bc2f5c3d78cf5714413ad94bf01f90fd14d1ed8ecc7102ddc6f931414eec"
+    },
+    {
+      "source": "srm/srm.cfg",
+      "target": "/var/opt/sys/srm.cfg",
+      "mode": "644",
+      "size": 228,
+      "sha256": "511ab56aebf63b82b27fb96f1b606cf6321030a7be060a4d73ab7df93c9a9004"
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "version": "2026.12.14",
+  "layout": "slots",
+  "files": [
+    {
+      "source": "slot/native_service",
+      "target": "{slot}/native_service",
+      "mode": "700",
+      "size": 38256,
+      "sha256": "6485aad4b0035c597c69ce8514e7ec1364aab89c26b830251388bcac35345eec"
+    },
+    {
+      "source": "slot/oneplus_native",
+      "target": "{slot}/oneplus_native",
+      "mode": "700",
+      "size": 1012651,
+      "sha256": "97467d7db4ba5b26e7e62b1d6628fe3ad4113cd859891e41525d8100b1d25b9b"
+    },
+    {
+      "source": "slot/nbt_knob",
+      "target": "{slot}/nbt_knob",
+      "mode": "700",
+      "size": 191502,
+      "sha256": "d39ee04bce391707cd5bd79ddd515675ad3ec22295bcadf4c2e3ea87af12ca6c"
+    },
+    {
+      "source": "slot/nbt_hwvideo",
+      "target": "{slot}/nbt_hwvideo",
+      "mode": "700",
+      "size": 53515,
+      "sha256": "305c4ca6d0c2aa4823908cc55e4a548722986028618e874b24389439f17d0094"
+    },
+    {
+      "source": "slot/decode_runner",
+      "target": "{slot}/decode_runner",
+      "mode": "700",
+      "size": 12515,
+      "sha256": "7880ed5c804495295b9844a36fd14d38ae4ca310ee07ddd1bf221d5ea3dfe66d"
+    },
+    {
+      "source": "slot/nbt_cluster",
+      "target": "{slot}/nbt_cluster",
+      "mode": "700",
+      "size": 133547,
+      "sha256": "24af6c0e32f688509ce88e582878b2b1eb413935b30d0eeb9528e5127ed8bc94"
+    },
+    {
+      "source": "slot/accessory_window",
+      "target": "{slot}/accessory_window",
+      "mode": "700",
+      "size": 13133,
+      "sha256": "922c553fa0a3e47f45e3fa83f1eaa29fa98eec5327c4c0c86475f0aaae6cd77a"
+    },
+    {
+      "source": "slot/fifo_http",
+      "target": "{slot}/fifo_http",
+      "mode": "700",
+      "size": 8715,
+      "sha256": "4ca805d5242dfeff7150e6eb8d8a1e3224a9cdcb8b24cf07f8d97eaf2eb8ac95"
+    },
+    {
+      "source": "slot/cert.pem",
+      "target": "{slot}/cert.pem",
+      "mode": "600",
+      "size": 1188,
+      "sha256": "9c5a28e2c9bf29572f398f717c1f9731b515886de26b448b5ebf3fb063d21f2d"
+    },
+    {
+      "source": "slot/key.pem",
+      "target": "{slot}/key.pem",
+      "mode": "600",
+      "size": 1704,
+      "sha256": "6c3c85ee783f9ca1a0c792147927e1f211d04c9916324d21b5bf9919ca8ab681"
+    },
+    {
+      "source": "slot/ca.pem",
+      "target": "{slot}/ca.pem",
+      "mode": "600",
+      "size": 1285,
+      "sha256": "69550db8421dcd8c71d100fa4deabf8cc9effc0633f2b51e0101e8593a4a0cb5"
+    },
+    {
+      "source": "slot/boot.sh",
+      "target": "{slot}/boot.sh",
+      "mode": "700",
+      "size": 17423,
+      "sha256": "0219aa42972d8b0b5ed2fbf6e4e4decc09f1be3aeb377d59c9ddc98e35403b55"
+    },
+    {
+      "source": "slot/restart.sh",
+      "target": "{slot}/restart.sh",
+      "mode": "700",
+      "size": 2253,
+      "sha256": "2ace39a0314b65aa0e9760a7b7449aa9296d88619ad0800954fad7cb14280f7f"
+    },
+    {
+      "source": "slot/gpu-watch.sh",
+      "target": "{slot}/gpu-watch.sh",
+      "mode": "700",
+      "size": 2436,
+      "sha256": "e3cf4715733ec095f103ed6cbcb5a7ded3e75553d60aa569a8a6301f56548930"
+    },
+    {
+      "source": "slot/a2i-shim.sh",
+      "target": "{slot}/a2i-shim.sh",
+      "mode": "700",
+      "size": 1423,
+      "sha256": "729d386c3e41ede5b555846c206ea49541690b2e207678940d6360c4231acf66"
+    },
+    {
+      "source": "slot/libNbtAndroidAutoMain.so",
+      "target": "{slot}/libNbtAndroidAutoMain.so",
+      "mode": "755",
+      "size": 111848,
+      "sha256": "a46e29c1e41dc537031483aca886cc49e1b700ffde4f13822bc60beb1ca7ed5d"
+    },
+    {
+      "source": "slot/NbtAndroidAuto.xml",
+      "target": "{slot}/NbtAndroidAuto.xml",
+      "mode": "644",
+      "size": 35022,
+      "sha256": "d873fd99920cbc0d2c188b2272fb76e2c716dc3d09000f2a4a9bd1625bbe207f"
+    },
+    {
+      "source": "slot/NbtAndroidAuto_ALL_Texts.zip",
+      "target": "{slot}/NbtAndroidAuto_ALL_Texts.zip",
+      "mode": "644",
+      "size": 15817,
+      "sha256": "864b21e06fefbf3bdc7c3cf9706f125002ced1c6f9d6c9ba43497e03e033c0f9"
+    },
+    {
+      "source": "slot/NbtAndroidAuto_ALL_Images.zip",
+      "target": "{slot}/NbtAndroidAuto_ALL_Images.zip",
+      "mode": "644",
+      "size": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "source": "slot/PERMISSION-valinet-binary-releases.txt",
+      "target": "{slot}/PERMISSION-valinet-binary-releases.txt",
+      "mode": "644",
+      "size": 1573,
+      "sha256": "fae2af9d0164bad76bd46109a8520d503de2c38dcd97ecb91015e41d745dd824"
+    },
+    {
+      "source": "plugin/libNbtAndroidAuto.so",
+      "target": "/var/opt/hmi/data/rw/Plugins/NbtAndroidAuto/libNbtAndroidAuto.so",
+      "mode": "755",
+      "size": 5115,
+      "sha256": "652c9ddc12167ed2e5d45a2bfeb807fa51edf7656415cd356b9bd0e4aca71aea"
+    },
+    {
+      "source": "plugin/NbtAndroidAuto.manifest",
+      "target": "/var/opt/hmi/data/rw/Plugins/NbtAndroidAuto/NbtAndroidAuto.manifest",
+      "mode": "644",
+      "size": 1026,
+      "sha256": "5b8723582faa857184c3599177585b9b8ddabc4d81529236056f199eaaef32c4"
+    },
+    {
+      "source": "slot/nbt_reset",
+      "target": "{slot}/nbt_reset",
+      "mode": "700",
+      "size": 10051,
+      "sha256": "b3d3e6cc36f6ec2593fe08b8270affbb7bc96055d5fe88b65368fbd3605a524a"
+    },
+    {
+      "source": "slot/nbt_hmi_peek",
+      "target": "{slot}/nbt_hmi_peek",
+      "mode": "700",
+      "size": 11648,
+      "sha256": "4671cc60e212da3b618647cc71d8486788eda8f67a1a8dda9fb511ee942f1b99"
+    },
+    {
+      "source": "slot/nbt_decoder",
+      "target": "{slot}/nbt_decoder",
+      "mode": "700",
+      "size": 2925486,
+      "sha256": "6449b977b849fdeaf0e6d586a2d283451fe93ec3ab1217b8413f0f21aa2e33a5"
+    },
+    {
+      "source": "slot/nbt_notice.font",
+      "target": "{slot}/nbt_notice.font",
+      "mode": "644",
+      "size": 77456,
+      "sha256": "d1b02d9635331d9baaac2a7d7a52ec905c8ee74a6cb677b03f0c5a0467040341"
+    },
+    {
+      "source": "slot/nbt_carplay",
+      "target": "{slot}/nbt_carplay",
+      "mode": "700",
+      "size": 2144261,
+      "sha256": "680bc4471bcdb6de043801b9bed98896beb2f54631ff080e20eea0159e7561a2"
+    },
+    {
+      "source": "rt/carplay.oem-icon.png",
+      "target": "/var/opt/hmi/data/rw/NbtAndroidAutoRT/carplay.oem-icon.png",
+      "mode": "644",
+      "size": 16178,
+      "sha256": "114c33895c88bfe7743d59d00a05c1abbf29a88b8e6c17ae1f303d7b2e3e04bc"
+    },
+    {
+      "source": "slot/libnbt_a2i_shim.so",
+      "target": "{slot}/libnbt_a2i_shim.so",
+      "mode": "755",
+      "size": 25043,
+      "sha256": "b9b433afdc2da33e7015c48c521a7925807c7c9a1186afecc0b1b0e3a9834f0a"
+    }
+  ]
+}
