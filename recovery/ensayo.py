@@ -64,10 +64,19 @@ def _rename_exclusive(source, target):
         raise OSError(err, os.strerror(err))
 
 
+@contextmanager
+def private_file(path):
+    """Create private files from the first byte, irrespective of the login umask."""
+    flags = os.O_WRONLY | os.O_EXCL | os.O_CREAT | os.O_NOFOLLOW
+    with os.fdopen(os.open(path, flags, 0o600), "wb") as stream:
+        require(stat.S_IMODE(os.fstat(stream.fileno()).st_mode) == 0o600)
+        yield stream
+
+
 def put(p, data, boundary):
     tmp = p.with_suffix(".partial")
     boundary()
-    with tmp.open("xb") as f:
+    with private_file(tmp) as f:
         n = len(data) // 2
         require(f.write(data[:n]) == n)
         f.flush()
@@ -109,7 +118,7 @@ def record_key(path, data):
 
 def publish_receipt(temp, final, data, step=lambda: None, origin=None):
     step()
-    with temp.open("xb") as output:
+    with private_file(temp) as output:
         split = len(data) // 2
         require(output.write(data[:split]) == split)
         output.flush()
@@ -182,9 +191,11 @@ class Lab:
         self.live.mkdir()
         self.copies = (self.home / "uno", self.home / "dos")
         for p in self.copies:
-            p.write_bytes(BODY)
+            with private_file(p) as stream:
+                require(stream.write(BODY) == len(BODY))
         for k, v in BASE.items():
-            (self.live / k).write_bytes(v)
+            with private_file(self.live / k) as stream:
+                require(stream.write(v) == len(v))
         self.stamp = self.live.stat()
         publish_receipt(
             self.home / "original.partial",
