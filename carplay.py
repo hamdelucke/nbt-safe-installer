@@ -269,13 +269,14 @@ def inspect_sequence(sessions, cycles, *, require_cable=False):
     previous_usb = set()
     keys = {"cycle", "usb_before", "usb_after", "events"}
     if require_cable:
-        keys.add("cable")
+        keys.update(("cable", "pdc_samples", "continuity", "call_audio"))
     for sample, row in zip(sessions, cycles, strict=True):
         require(
             type(row) is dict
             and set(row) == keys
             and type(row["cycle"]) is int
-            and row["cycle"] == sample["cycle"]
+            and row["cycle"] == sample["cycle"],
+            "204 · Registro de arranque incompleto o incoherente.",
         )
         for key in ("usb_before", "usb_after"):
             ident = row[key]
@@ -284,16 +285,93 @@ def inspect_sequence(sessions, cycles, *, require_cable=False):
                 "#245 · Sesión USB ausente, reutilizada o ambigua.",
             )
             previous_usb.add(ident)
-        _inspect_cycle(row, sample, contexts)
+        _inspect_cycle(row, sample, contexts, bench=require_cable)
         if require_cable:
             _inspect_cable(row)
+            _inspect_pdc_samples(row)
+            _inspect_continuity(row)
     require(
         contexts == {"music", "call", "navigation"},
         "204 · Falta repetir PDC con música, llamada y navegación.",
     )
 
 
-def _inspect_cycle(row, sample, contexts):
+# Lab sampling policy, not a hardware tolerance or an OEM timing guarantee.
+MAX_SAMPLE_GAP_MS = 60_000
+
+
+def _inspect_continuity(row):
+    """Do not count a long idle gap as observed USB and OEM audio continuity."""
+    observations = row["continuity"]
+    require(
+        type(observations) is list and observations,
+        "Faltan observaciones de continuidad.",
+    )
+    events = row["events"]
+    previous, end = events[3][0], events[-1][0]
+    counter = 0
+    for sample in observations:
+        require(type(sample) is list and len(sample) == 5, "Muestra USB incompleta.")
+        ms, generation, packets, sound, controls = sample
+        require(
+            type(ms) is int
+            and previous < ms < end
+            and ms - previous <= MAX_SAMPLE_GAP_MS
+            and type(generation) is int
+            and generation == row["usb_after"]
+            and type(packets) is int
+            and packets > counter
+            and sound is True
+            and controls is True,
+            "Hueco de observación, sesión USB, audio o mando original sin confirmar.",
+        )
+        previous, counter = ms, packets
+    require(end - previous <= MAX_SAMPLE_GAP_MS, "Falta cubrir el final de la sesión.")
+
+
+def _inspect_pdc_samples(row):
+    """Two observations per active phase. No assumed OEM distance threshold."""
+    frames = row["pdc_samples"]
+    events = row["events"]
+    require(type(frames) is list, "Faltan muestras de estacionamiento.")
+    expected = {"front_button": "front", "reverse": "rear", "forward": "front"}
+    pending = iter(frames)
+    for index, event in enumerate(events):
+        # _inspect_cycle validates event order, separators and successors first.
+        if event[1] not in expected:
+            continue
+        axle = expected[event[1]]
+        until = events[index + 1][0]
+        previous = None
+        for zone in ("far", "near"):
+            frame = next(pending, None)
+            require(
+                type(frame) is list and len(frame) == 6,
+                "Faltan medidas de imagen, distancia o tono del PDC.",
+            )
+            ms, display, tone, mm, band, interval = frame
+            require(
+                type(ms) is int
+                and event[0] <= ms < until
+                and display == tone == axle
+                and type(mm) is int
+                and mm > 0
+                and band == zone
+                and type(interval) is int
+                and interval >= 0,
+                "Muestra PDC fuera de fase, incompleta o de otro eje.",
+            )
+            if previous is not None:
+                start, distance, pulse = previous
+                require(
+                    start < ms and mm < distance and interval < pulse,
+                    "No se acredita respuesta visual y acústica al acercamiento.",
+                )
+            previous = (ms, mm, interval)
+    require(not list(pending), "Muestras de PDC adicionales.")
+
+
+def _inspect_cycle(row, sample, contexts, *, bench):
     events = row["events"]
     require(type(events) is list and events, "Sin observaciones de transición.")
     last = -1
@@ -306,7 +384,7 @@ def _inspect_cycle(row, sample, contexts):
         ms, kind, screen, audio, distance, usb = entry
         require(
             type(ms) is int
-            and last < ms <= sample["minutes"] * 60000
+            and last < ms < (sample["minutes"] * 60000 + (60000 if bench else 1))
             and type(usb) is int
             and usb == generation
             and kind == name,
@@ -317,14 +395,25 @@ def _inspect_cycle(row, sample, contexts):
             "204 · Prioridad, tono, distancia o retorno de audio sin confirmar.",
         )
         last = ms
+        return ms
 
     before, after = row["usb_before"], row["usb_after"]
     event("boot_confirmed", "bmw", "bmw", before)
     event("sleep", "off", "off", 0)
     event("wake", "bmw", "bmw", after)
     event("usb_data", "carplay", "music", after)
-    event("call", "carplay", "call", after)
-    event("hangup", "carplay", "music", after)
+    call_started = event("call", "carplay", "call", after)
+    call_ended = event("hangup", "carplay", "music", after)
+    if bench:
+        observed = row["call_audio"]
+        require(
+            type(observed) is dict
+            and set(observed) == {"mic_audible_at_remote_ms", "remote_audible_in_car_ms"}
+            and all(type(ms) is int and call_started < ms < call_ended for ms in observed.values()),
+            "204 · Falta confirmar el audio en ambos sentidos durante la llamada.",
+        )
+        event("siri", "carplay", "siri", after)
+        event("siri_end", "carplay", "music", after)
     for _ in range(sample["parking_cycles"]):
         # Fixed observation points. OFF and the return to the map are separate.
         context = next(pending, None)
@@ -336,13 +425,23 @@ def _inspect_cycle(row, sample, contexts):
         )
         source = context[1]
         contexts.add(source)
+        during_call = bench and source == "call"
+        if during_call:
+            event("call", "carplay", "call", after)
         event("front_button", "pdc", "front", after, proximity=True)
         event("reverse", "pdc", "rear", after, proximity=True)
         event("forward", "pdc", "front", after, proximity=True)
         event("pdc_off", "bmw", source, after)
         event("return", "carplay", source, after)
+        if during_call:
+            event("hangup", "carplay", "music", after)
     event("menu", "bmw", "bmw", after)
     require(
-        len(events) == 7 + 6 * sample["parking_cycles"],
+        not list(pending),
         "204 · Eventos sin evaluar.",
     )
+    if bench:
+        require(
+            events[0][0] == 0 and last // 60000 == sample["minutes"],
+            "Duración de la secuencia incompatible con los minutos declarados.",
+        )

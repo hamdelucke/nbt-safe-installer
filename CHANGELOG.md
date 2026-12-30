@@ -1,5 +1,12 @@
 # Cambios de la edición pública
 
+## 2026-12-30 · Controles offline
+
+- El control de llamadas exige dos observaciones de audio durante la misma llamada tras despertar. El escenario de PDC en llamada exige que la maniobra quede dentro de una llamada activa.
+- Las declaraciones USB comprueban continuidad de datos, retorno tras Siri y observaciones de imagen y tono en los dos ejes del PDC.
+- La recuperación simulada relee todo el conjunto preparado antes de registrar su resultado. Las pruebas inducen fallos de escritura, falta de espacio, errores de lectura y alteraciones tardías en archivos sintéticos.
+- El backlog registra el progreso del diagnóstico F020 y la evidencia pendiente. La edición pública conserva el modo offline y la decisión NO-GO para vehículo.
+
 ## v0.1.0 · 2026-12-30
 
 Primera publicación independiente del laboratorio. La comparación describe sus controles respecto del flujo de instalación que se estudió. No es un parche aplicable a los proyectos de origen.

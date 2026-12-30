@@ -273,8 +273,23 @@ class Lab:
         put(marker, pending, guarded_step)
         require(marker.exists() and read_one(marker) == pending)
         mark = identity(marker)
-        for i, value in enumerate(TRIAL):
-            put(self.live / f"obj-{i}", value, inhibited_step)
+        # Recheck the entire set before reporting staging complete. A late change
+        # to an earlier object must leave the inhibition marker in place.
+        written = {}
+        plan = tuple(TRIAL)
+        for i, value in enumerate(plan):
+            path = self.live / f"obj-{i}"
+            put(path, value, inhibited_step)
+            written[path] = (identity(path), value)
+        guard()
+        require(identity(marker) == mark and read_one(marker) == pending)
+        require(
+            {p.name for p in self.live.iterdir()}
+            == {*PARTS, marker.name, *(p.name for p in written)}
+        )
+        for path, (stamp, value) in written.items():
+            require(identity(path) == stamp and read_one(path) == value)
+        guard()
 
     def restore(self, boundary=lambda: None, receipt_step=lambda: None):
         self._recover(self.live, self.stamp, boundary, receipt_step)

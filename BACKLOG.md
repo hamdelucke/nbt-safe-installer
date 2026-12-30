@@ -8,11 +8,13 @@
 |---|---|---|
 | P0-01 | Fallo antes del primer arranque | Recuperación independiente del complemento y de SSH en una unidad de banco equivalente. Repetir tras interrupciones y verificar identidad, arranque, audio, licencias y PDC originales. Dos copias verificables y registro de restauración. |
 | P0-02 | Pérdida de sensores o de prioridad BMW | Medir ambos ejes, imagen, tono y distancia en la unidad original y en banco. Cubrir botón delantero sin reversa, reversa a avance, música, llamada y navegación. Cualquier pérdida impide cerrar. |
-| P0-03 | Unidad, software o respaldo incorrectos | Acreditar perfil, versión, componentes y espacio con inventario independiente. Validar FA/VO, SVT Actual y NCD correspondientes y su restauración por separado. Conservar datos reales fuera de GitHub. |
+| P0-03 | Unidad, software o respaldo incorrectos | Acreditar perfil, versión, componentes y espacio con inventario independiente. Obtener FA/VO, SVT Actual y NCD en una sesión de solo lectura validada en banco. Verificar integridad, cobertura y restauración por separado. Conservar datos reales fuera de GitHub. |
 | P0-04 | Origen y reversibilidad | Documentar procedencia, correspondencia fuente-binario y condiciones de distribución de cada componente. Demostrar ausencia de cambios persistentes de acceso o su reversión completa mediante procedimientos autorizados. |
-| P0-05 | Bloqueo de USB, audio o iDrive | Repetir ciclos fríos y reposo con cable conectado, llamadas, Siri y navegación. Verificar retorno a BMW, ausencia de reinicios y continuidad de audio sin reconectar ni detener procesos originales. |
+| P0-05 | Bloqueo de USB, audio o iDrive | Repetir ciclos fríos y reposo con cable conectado, llamadas con sonido en ambos sentidos, Siri y navegación. Verificar retorno a BMW, ausencia de reinicios y continuidad de audio sin reconectar ni detener procesos originales. |
 
 Cada cierre P0 requiere revisión humana independiente y un resumen sin identificadores. Un test de Python, un comentario de un foro o una casilla marcada no cierran estos puntos. La primera versión pública permanece offline aunque el backlog cambie.
+
+En macOS se verificaron el arranque offline de una herramienta de diagnóstico F020, la reapertura de FA/VO y SVT sintéticos y el formato de un NCD sintético. Quedan pendientes las tres exportaciones reales bajo un transporte de solo lectura, la recuperación del firmware original y las pruebas físicas de PDC y CarPlay.
 
 ## P1 · Trabajo abierto a contribuciones de software
 
